@@ -23,9 +23,10 @@ It can produce false positives when master data arrives late or when an
 approved non-IC counterparty is intentionally outside the entity register, so
 each hit requires investigation rather than automatic correction.
 
-The committed synthetic CSVs produce zero orphan rows. A separate temporary
-DuckDB test inserted one unknown entity and one unknown counterparty and the
-control detected both. The control is additive and does not change the
+The committed synthetic CSVs currently produce zero orphan rows; that result
+says nothing about whether production master data is complete. A separate
+temporary DuckDB test inserted one unknown entity and one unknown counterparty
+and the control detected both. The control is additive and does not change the
 historical tie-out, pair classifications or eliminated total.
 
 ## What `ic_recalc.sql` checks
