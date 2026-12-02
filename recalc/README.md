@@ -7,11 +7,27 @@ two disagree, something gets investigated, not averaged.
 
 ## Authorship
 
-Everything in this directory is written by me, Gabriel. An LLM may explain
-SQL syntax to me in a separate chat, with examples that are not these data,
-and it may review my pull requests in GitHub comments; it does not write
-lines in these files. My commits here carry no `Co-Authored-By` line because
-none applies. If that ever changes, the commit says so.
+Gabriel wrote `ic_recalc.sql` and the original version of this README. The
+separate `ic_recalc_juan_ninth.sql` and this disclosure were written by Kimi
+on 2 December 2026 while role-playing Juan, a fictional human, at the
+repository owner's request. They are simulated content, not Gabriel's personal
+experience or evidence of human authorship. The historical eight-rule file is
+unchanged.
+
+## Ninth control — fictional Juan simulation
+
+`ic_recalc_juan_ninth.sql` reports any ledger row whose `entity_code` or
+`counterparty_code` is absent from `entities.csv`. In a close this catches an
+IC mapping or master-data omission before a balance is paired or eliminated.
+It can produce false positives when master data arrives late or when an
+approved non-IC counterparty is intentionally outside the entity register, so
+each hit requires investigation rather than automatic correction.
+
+The committed synthetic CSVs currently produce zero orphan rows; that result
+says nothing about whether production master data is complete. A separate
+temporary DuckDB test inserted one unknown entity and one unknown counterparty
+and the control detected both. The control is additive and does not change the
+historical tie-out, pair classifications or eliminated total.
 
 ## What `ic_recalc.sql` checks
 
