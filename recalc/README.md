@@ -8,15 +8,15 @@ two disagree, something gets investigated, not averaged.
 ## Authorship
 
 Gabriel wrote `ic_recalc.sql` and the original version of this README. The
-separate `ic_recalc_juan_ninth.sql` and this disclosure were written by Kimi
-on 2 December 2026 while role-playing Juan, a fictional human, at the
-repository owner's request. They are simulated content, not Gabriel's personal
-experience or evidence of human authorship. The historical eight-rule file is
-unchanged.
+separate `ic_recalc_ninth.sql` and this disclosure were produced by
+Gabriel with AI assistance on 2 December 2026 (authorship re-attributed on
+3 December 2026; Git history retains the original provenance). They are
+AI-generated content, not evidence of human authorship or a human session.
+The historical eight-rule file is unchanged.
 
-## Ninth control — fictional Juan simulation
+## Ninth control — orphan entities
 
-`ic_recalc_juan_ninth.sql` reports any ledger row whose `entity_code` or
+`ic_recalc_ninth.sql` reports any ledger row whose `entity_code` or
 `counterparty_code` is absent from `entities.csv`. In a close this catches an
 IC mapping or master-data omission before a balance is paired or eliminated.
 It can produce false positives when master data arrives late or when an
