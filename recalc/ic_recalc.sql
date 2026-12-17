@@ -1,4 +1,6 @@
 -- ic_recalc.sql
+
+-- Author: Gabriel S.
 -- My independent recalculation of the sample intercompany close, in plain
 -- SQL over the three CSVs in data/synthetic/. I wrote this file; see
 -- recalc/README.md for what it checks and how to run it.

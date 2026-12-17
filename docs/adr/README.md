@@ -1,5 +1,7 @@
 # Architecture decision records
 
+Author of the original sketches: Gabriel S. Claude Code drafted the records.
+
 The main design decisions, one short record each: context, decision,
 alternatives considered, consequences. Each was drafted from a sketch by the
 project's owner and names its decision owner — his, or the assistant's that
