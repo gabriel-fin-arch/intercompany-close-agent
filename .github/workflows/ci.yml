@@ -77,10 +77,12 @@ jobs:
   provenance:
     # The published history against the real dates on record
     # (.github/provenance.toml). Fails on a rewrite of the history pinned after
-    # the 17 December 2026 authorship normalization, a second first commit, a commit dated before the
-    # restoration or in the future, a published commit count the history no
-    # longer shows, and, on a push, a previous tip the new history doesn't
-    # contain. It only reads.
+    # the 17 December 2026 authorship normalization, a second first commit,
+    # a commit dated before the restoration or in the future, a published
+    # commit count the history no longer shows, and, on a push, a previous tip
+    # the new history doesn't contain. The sole exception is an otherwise
+    # identical replacement of a GitHub merge's technical committer with
+    # Gabriel S., checked recursively. It only reads.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
