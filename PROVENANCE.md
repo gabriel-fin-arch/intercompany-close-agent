@@ -31,6 +31,15 @@ that differed only by removed attribution trailers could become identical and
 share one normalized SHA; no tree or date was changed. The published commit
 counts checked below remained unchanged on `main`.
 
+GitHub's web interface records `GitHub <noreply@github.com>` as the technical
+committer of its merge commits. A final pass on 17 December replaced those
+merges, and any commits descending from them on `main`, with Gabriel S. as
+committer. Trees, messages, authors, dates and parent topology were preserved;
+only committer metadata and the resulting parent SHAs changed. The provenance
+check compares every one of those fields recursively and permits this exception
+only when the previous tip was a GitHub-created merge. Any other rewrite still
+fails the push check.
+
 `.github/provenance.toml` now pins the normalized first and restored commits.
 The check still rejects another rewrite, an additional root, backdated or future
 commits, mismatched published counts and a force-push that removes the previous
