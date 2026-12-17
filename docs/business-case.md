@@ -1,5 +1,7 @@
 # The business case, from the desk that would run it
 
+Author: Gabriel S.
+
 I run the consolidation of a group of about 50 legal entities. This page
 says what the close looks like from my chair, what this project would
 change, what it would not, and what it would take to run it for real.

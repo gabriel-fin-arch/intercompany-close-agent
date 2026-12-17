@@ -1,5 +1,7 @@
 # recalc/ — the independent recalculation
 
+Author of the original recalculation and guide: Gabriel S.
+
 I recalculate the sample close here, by hand, in plain SQL. The pipeline in
 `src/` is built by an AI assistant; I don't take its figures on trust. The
 same inputs, the same rules, written again from scratch in DuckDB — if the
