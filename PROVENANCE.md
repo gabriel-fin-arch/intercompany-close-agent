@@ -35,8 +35,9 @@ GitHub's web interface records `GitHub <noreply@github.com>` as the technical
 committer of its merge commits. A final pass on 17 December replaced those
 merges, and any commits descending from them on `main`, with Gabriel S. as
 committer. Trees, messages, authors, dates and parent topology were preserved;
-only committer metadata and the resulting parent SHAs changed. The provenance
-check compares every one of those fields recursively and permits this exception
+only committer metadata, the obsolete GitHub PGP signatures and the resulting
+parent SHAs changed. The normalized commits are unsigned. The provenance check
+compares every preserved field recursively and permits this exception
 only when the previous tip was a GitHub-created merge. Any other rewrite still
 fails the push check.
 
