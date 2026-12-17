@@ -1,9 +1,9 @@
 """The published history, checked against the real dates on record.
 
-On 15 October 2026 this repository's history was rewritten one last time, to
-put the real commit times back (PROVENANCE.md says how; REMEDIATION.md, in the
-profile repository, says why). `.github/provenance.toml` pins what that
-restoration left and the dates published about it. This reads the history CI
+On 15 October 2026 this repository's history was rewritten to put the real
+commit times back. On 17 December 2026 its Git authorship was normalized to
+Gabriel S. without changing trees or dates (PROVENANCE.md documents both).
+`.github/provenance.toml` pins the resulting history and published dates. This reads the history CI
 checked out and fails if any of the following stops being true:
 
 1. The restored commit is in the history. Its SHA covers every commit before

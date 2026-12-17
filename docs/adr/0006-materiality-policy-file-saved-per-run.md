@@ -1,7 +1,7 @@
 # ADR 0006: Materiality and tolerances live in a policy file saved with every run
 
 - Status: Accepted, 23 October 2026
-- Decision owner: proposed by Claude Code, accepted by Gabriel
+- Decision owner: Gabriel S.
 
 ## Context
 
