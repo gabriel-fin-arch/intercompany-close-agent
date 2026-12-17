@@ -3,8 +3,8 @@
 On 15 October 2026 this repository's history was rewritten to put the real
 commit times back. On 17 December 2026 its Git authorship was normalized to
 Gabriel S. without changing trees or dates (PROVENANCE.md documents both).
-`.github/provenance.toml` pins the resulting history and published dates. This reads the history CI
-checked out and fails if any of the following stops being true:
+`.github/provenance.toml` pins the resulting history and published dates. This
+reads the history CI checked out and fails if any of the following stops being true:
 
 1. The restored commit is in the history. Its SHA covers every commit before
    it, their content, messages and author and committer dates, so rewriting
@@ -16,8 +16,10 @@ checked out and fails if any of the following stops being true:
 4. No commit is dated in the future.
 5. The commit counts published for given days and times still match the
    history.
-6. On a push, the branch's previous tip is still in the new history, so a
-   force-push fails whatever it rewrote.
+6. On a push, the branch's previous tip is still in the new history. The only
+   exception is replacing a GitHub-created merge tip with a commit that keeps
+   its tree, message, author, dates and equivalent parents, changing only the
+   technical committer to Gabriel S.; every other force-push fails.
 
 It only reads; it changes nothing. It needs git and the whole history (CI
 checks out with fetch-depth 0). Locally, from the repository root:
@@ -41,6 +43,8 @@ RECORD = ROOT / ".github" / "provenance.toml"
 CLOCK_SLACK = timedelta(hours=1)
 NO_COMMIT = "0" * 40  # what GitHub sends as the previous tip when a branch is created
 SHOWN = 30  # problems listed in the report; a rewritten history can produce hundreds
+GITHUB_COMMITTER = ("GitHub", "noreply@github.com")
+GABRIEL_COMMITTER = ("Gabriel S.", "121440470+gabriel-fin-arch@users.noreply.github.com")
 
 
 @dataclass(frozen=True)
@@ -49,6 +53,19 @@ class Commit:
     authored: datetime
     committed: datetime
     parents: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RawCommit:
+    """The fields that an authorship-only merge normalization must preserve."""
+
+    tree: str
+    parents: tuple[str, ...]
+    author: tuple[str, str]
+    authored_at: str
+    committed_at: str
+    committer: tuple[str, str]
+    message: str
 
 
 @dataclass(frozen=True)
@@ -110,6 +127,63 @@ def _is_ancestor(repo: Path, older: str, newer: str = "HEAD") -> bool:
     return subprocess.run(["git", "merge-base", "--is-ancestor", older, newer], cwd=repo).returncode == 0
 
 
+def _raw_commit(repo: Path, sha: str) -> RawCommit:
+    fields = git(
+        repo,
+        "show",
+        "-s",
+        "--format=%T%x1f%P%x1f%an%x1f%ae%x1f%at%x1f%ct%x1f%cn%x1f%ce",
+        sha,
+    ).strip().split("\x1f")
+    return RawCommit(
+        tree=fields[0],
+        parents=tuple(fields[1].split()),
+        author=(fields[2], fields[3]),
+        authored_at=fields[4],
+        committed_at=fields[5],
+        committer=(fields[6], fields[7]),
+        message=git(repo, "show", "-s", "--format=%B", sha),
+    )
+
+
+def _equivalent_normalized_commits(repo: Path, old: str, new: str, seen: dict[tuple[str, str], bool]) -> bool:
+    """Only parent SHAs and a GitHub merge's committer may change; everything else is pinned."""
+    if old == new:
+        return True
+    pair = (old, new)
+    if pair in seen:
+        return seen[pair]
+    seen[pair] = False  # guards against malformed cycles; a normal Git DAG never takes this path
+    before = _raw_commit(repo, old)
+    after = _raw_commit(repo, new)
+    if before.committer not in {GITHUB_COMMITTER, GABRIEL_COMMITTER} or after.committer != GABRIEL_COMMITTER:
+        return False
+    preserved = (
+        before.tree == after.tree,
+        before.author == after.author,
+        before.authored_at == after.authored_at,
+        before.committed_at == after.committed_at,
+        before.message == after.message,
+        len(before.parents) == len(after.parents),
+    )
+    result = all(preserved) and all(
+        _equivalent_normalized_commits(repo, older, newer, seen)
+        for older, newer in zip(before.parents, after.parents, strict=True)
+    )
+    seen[pair] = result
+    return result
+
+
+def _is_merge_committer_normalization(repo: Path, previous: str) -> bool:
+    """Permit only an equivalent Gabriel-recorded replacement of a GitHub-created merge tip."""
+    before = _raw_commit(repo, previous)
+    return (
+        len(before.parents) > 1
+        and before.committer == GITHUB_COMMITTER
+        and _equivalent_normalized_commits(repo, previous, "HEAD", {})
+    )
+
+
 def problems(repo: Path, record: Record, now: datetime, previous: str | None = None) -> list[str]:
     """Everything in the history that contradicts the record; empty when it all holds."""
     history = read_history(repo)
@@ -151,7 +225,9 @@ def problems(repo: Path, record: Record, now: datetime, previous: str | None = N
     if previous and previous != NO_COMMIT:
         if not _has_commit(repo, previous):
             subprocess.run(["git", "fetch", "--quiet", "origin", previous], cwd=repo, capture_output=True)
-        if not _has_commit(repo, previous) or not _is_ancestor(repo, previous):
+        if not _has_commit(repo, previous) or (
+            not _is_ancestor(repo, previous) and not _is_merge_committer_normalization(repo, previous)
+        ):
             found.append(
                 f"The branch's previous tip {previous[:7]} is not in the new history: this push rewrote it."
             )

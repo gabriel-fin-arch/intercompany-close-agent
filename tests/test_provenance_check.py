@@ -19,17 +19,74 @@ from intercompany_close_agent.provenance_check import NO_COMMIT, Published, Reco
 NOW = datetime(2026, 10, 29, 12, 0, tzinfo=UTC)
 
 
-def _git(repo: Path, *args: str, when: str | None = None) -> str:
+def _git(
+    repo: Path,
+    *args: str,
+    when: str | None = None,
+    committer: tuple[str, str] | None = None,
+) -> str:
     env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com"}
     env |= {"GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
     if when:
         env |= {"GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+    if committer:
+        env |= {"GIT_COMMITTER_NAME": committer[0], "GIT_COMMITTER_EMAIL": committer[1]}
     return subprocess.run(["git", *args], cwd=repo, env=env, capture_output=True, text=True, check=True).stdout
 
 
 def _commit(repo: Path, when: str, message: str) -> str:
     _git(repo, "commit", "--quiet", "--allow-empty", "-m", message, when=when)
     return _git(repo, "rev-parse", "HEAD").strip()
+
+
+def _github_merge(repo: Path) -> str:
+    _git(repo, "switch", "--quiet", "-c", "side")
+    _commit(repo, "2026-10-22T10:00:00Z", "side")
+    _git(repo, "switch", "--quiet", "main")
+    _git(
+        repo,
+        "merge",
+        "--quiet",
+        "--no-ff",
+        "-m",
+        "merge side",
+        "side",
+        when="2026-10-23T10:00:00Z",
+        committer=("GitHub", "noreply@github.com"),
+    )
+    return _git(repo, "rev-parse", "HEAD").strip()
+
+
+def _normalize_tip(repo: Path, previous: str, message: str | None = None) -> str:
+    fields = _git(
+        repo,
+        "show",
+        "-s",
+        "--format=%T%x1f%P%x1f%an%x1f%ae%x1f%aI%x1f%cI",
+        previous,
+    ).strip().split("\x1f")
+    env = os.environ.copy()
+    env |= {
+        "GIT_AUTHOR_NAME": fields[2],
+        "GIT_AUTHOR_EMAIL": fields[3],
+        "GIT_AUTHOR_DATE": fields[4],
+        "GIT_COMMITTER_NAME": "Gabriel S.",
+        "GIT_COMMITTER_EMAIL": "121440470+gabriel-fin-arch@users.noreply.github.com",
+        "GIT_COMMITTER_DATE": fields[5],
+    }
+    parents = [item for parent in fields[1].split() for item in ("-p", parent)]
+    result = subprocess.run(
+        ["git", "commit-tree", fields[0], *parents],
+        cwd=repo,
+        env=env,
+        input=message if message is not None else _git(repo, "cat-file", "commit", previous).split("\n\n", 1)[1],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    normalized = result.stdout.strip()
+    _git(repo, "reset", "--quiet", "--hard", normalized)
+    return normalized
 
 
 @pytest.fixture
@@ -119,6 +176,42 @@ def test_a_push_that_rewrote_the_branch_fails_and_one_that_added_to_it_does_not(
     earlier = _git(path, "rev-parse", "HEAD~1").strip()
     assert problems(path, record, NOW, previous=earlier) == []
     assert problems(path, record, NOW, previous=NO_COMMIT) == []
+
+
+def test_an_exact_github_merge_committer_normalization_is_allowed(repo):
+    path, record = repo
+    previous = _github_merge(path)
+    normalized = _normalize_tip(path, previous)
+    assert normalized != previous
+    assert problems(path, record, NOW, previous=previous) == []
+
+
+def test_a_merge_normalization_with_a_changed_message_is_rejected(repo):
+    path, record = repo
+    previous = _github_merge(path)
+    _normalize_tip(path, previous, message="a different message\n")
+    assert problems(path, record, NOW, previous=previous) == [
+        f"The branch's previous tip {previous[:7]} is not in the new history: this push rewrote it."
+    ]
+
+
+def test_a_non_merge_commit_cannot_use_the_merge_normalization_exception(repo):
+    path, record = repo
+    _git(
+        path,
+        "commit",
+        "--quiet",
+        "--allow-empty",
+        "-m",
+        "not a merge",
+        when="2026-10-23T10:00:00Z",
+        committer=("GitHub", "noreply@github.com"),
+    )
+    previous = _git(path, "rev-parse", "HEAD").strip()
+    _normalize_tip(path, previous)
+    assert problems(path, record, NOW, previous=previous) == [
+        f"The branch's previous tip {previous[:7]} is not in the new history: this push rewrote it."
+    ]
 
 
 def test_the_record_needs_utc_times(tmp_path):
