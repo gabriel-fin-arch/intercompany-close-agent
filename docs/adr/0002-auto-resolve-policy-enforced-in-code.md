@@ -1,7 +1,7 @@
 # ADR 0002: The auto-resolve policy is enforced in code, after any classifier
 
 - Status: Accepted, 23 October 2026
-- Decision owner: proposed by Claude Code, accepted by Gabriel
+- Decision owner: Gabriel S.
 
 ## Context
 
