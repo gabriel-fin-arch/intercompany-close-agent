@@ -345,3 +345,5 @@ gets made now, who does what, and the rules the assistant works under:
 ## License
 
 MIT -- see `LICENSE`.
+
+Author of the business case, publication date note and October review comments: Gabriel S.
