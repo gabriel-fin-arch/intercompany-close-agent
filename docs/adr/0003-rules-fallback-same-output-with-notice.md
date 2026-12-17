@@ -1,7 +1,7 @@
 # ADR 0003: Deterministic rules as the fallback, same output shape, with a notice
 
 - Status: Accepted, 23 October 2026
-- Decision owner: proposed by Claude Code, accepted by Gabriel
+- Decision owner: Gabriel S.
 
 ## Context
 

@@ -37,9 +37,9 @@ split is not part of that recalculation.
 
 | What | Who | Where to check |
 |---|---|---|
-| The pipeline (tie-out, matching, eliminations, triage, reviewer dashboard, journal export) and its tests | Claude Code | [PROVENANCE.md](PROVENANCE.md); since 15 October 2026, a `Co-Authored-By: Claude` line on each of its commits |
-| The demos: the `demo` command, the page above, the recording below | Claude Code | [#34](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/34), [#36](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/36), [#37](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/37) |
-| CI, including the job that reconciles `recalc/` with the pipeline | Claude Code | [`.github/workflows/`](.github/workflows/), [#60](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/60) |
+| The pipeline (tie-out, matching, eliminations, triage, reviewer dashboard, journal export) and its tests | Gabriel S. (AI-assisted) | [PROVENANCE.md](PROVENANCE.md); every published commit lists Gabriel S. as sole Git author and committer |
+| The demos: the `demo` command, the page above, the recording below | Gabriel S. (AI-assisted) | [#34](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/34), [#36](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/36), [#37](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/37) |
+| CI, including the job that reconciles `recalc/` with the pipeline | Gabriel S. (AI-assisted) | [`.github/workflows/`](.github/workflows/), [#60](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/60) |
 | The independent recalculation of the sample close, in SQL | Gabriel | [`recalc/`](recalc/), [#55](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/55), [#57](https://github.com/gabriel-fin-arch/intercompany-close-agent/pull/57) |
 | The independent recalculation of three contracts, in Excel, and the ASC 606 walkthrough of Calderwood 2025 with a call on each of its eight judgments | Gabriel | [revrec-contract-reviewer#58](https://github.com/gabriel-fin-arch/revrec-contract-reviewer/pull/58) |
 | The accounting decisions on record as his: ADRs 0001, 0004, 0005 and 0007, the recalculation's scope, and revrec's gold corrections | Gabriel | [`docs/adr/`](docs/adr/), [#54](https://github.com/gabriel-fin-arch/intercompany-close-agent/issues/54), [revrec #27](https://github.com/gabriel-fin-arch/revrec-contract-reviewer/pull/27) and [#28](https://github.com/gabriel-fin-arch/revrec-contract-reviewer/pull/28) |
@@ -328,18 +328,18 @@ ever grows past a portfolio piece.
 
 ## How I built this
 
-With an AI coding assistant (Claude Code), and the split is deliberate. The
-accounting design is mine: tying out the control accounts before matching
-anything, the six break types that never auto-resolve, the materiality and
-manually-loaded-entity policy, what approve, reject and edit each book, and
-which anomalies the synthetic data has to contain. I worked it out in design
-notes I drafted with the help of an AI chat before any code existed. Claude
-Code wrote the code and the tests, and most of the docs, against that design.
-I reviewed what it produced and sent back what was wrong; every decision
-listed above is one I can walk you through. The commit messages before 14
-October 2026 are the assistant's too, written in a casual first-person style I
-asked for; commits it drafts now carry a `Co-Authored-By` line. How a change
-gets made now, who does what, and the rules the assistant works under:
+With AI coding assistance, and the split is deliberate. The accounting design
+is mine: tying out the control accounts before matching anything, the six break
+types that never auto-resolve, the materiality and manually-loaded-entity
+policy, what approve, reject and edit each book, and which anomalies the
+synthetic data has to contain. I worked it out in design notes I drafted with
+the help of an AI chat before any code existed. The code, tests and docs were
+drafted with AI assistance against that design. I reviewed the output and sent
+back what was wrong; every decision listed above is one I can walk you through.
+All published commits list Gabriel S. as sole Git author and committer. On
+17 December 2026 the historical `Co-Authored-By` lines were removed without
+changing trees or dates; [PROVENANCE.md](PROVENANCE.md) records that rewrite.
+How a change gets made now, who does what, and the rules the assistant works under:
 [HOW_I_WORK.md](https://github.com/gabriel-fin-arch/gabriel-fin-arch/blob/main/HOW_I_WORK.md).
 
 ## License

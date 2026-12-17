@@ -6,10 +6,10 @@ Closes #
 
 <!-- The acceptance criteria, in a line or two. -->
 
-## What the assistant drafted
+## What was drafted
 
-<!-- What Claude Code wrote here (code, tests, docs, this description) and with
-which model. -->
+<!-- What Gabriel S. drafted with any disclosed AI assistance: code, tests,
+docs and this description. Git authorship belongs to Gabriel S. alone. -->
 
 ## What I changed or rejected in review
 

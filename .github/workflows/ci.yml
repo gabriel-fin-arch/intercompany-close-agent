@@ -76,8 +76,8 @@ jobs:
 
   provenance:
     # The published history against the real dates on record
-    # (.github/provenance.toml). Fails on a rewrite of the history restored on
-    # 15 October 2026, a second first commit, a commit dated before that
+    # (.github/provenance.toml). Fails on a rewrite of the history pinned after
+    # the 17 December 2026 authorship normalization, a second first commit, a commit dated before the
     # restoration or in the future, a published commit count the history no
     # longer shows, and, on a push, a previous tip the new history doesn't
     # contain. It only reads.

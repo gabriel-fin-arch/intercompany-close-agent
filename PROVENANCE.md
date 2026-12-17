@@ -4,12 +4,42 @@ What the git history of this repo is and isn't, every change I made to it
 while publishing, and the things I said about it here that weren't true. None
 of it should depend on nobody looking.
 
-On 15 October 2026 I rewrote the history one last time to put back the real
-commit times; [Restoring the real dates](#restoring-the-real-dates) says how.
-Unless a section says otherwise, the SHAs in this file are from the history as
-it stood before that. They are still reachable (`git fetch origin <sha>`), the
-force-pushes are linked from the Activity tab, and the [commit map](#commit-map)
-gives the new SHA for each.
+On 15 October 2026 I rewrote the history to put back the real commit times;
+[Restoring the real dates](#restoring-the-real-dates) says how. On 17 December
+2026 I normalized its Git authorship as described below. Unless a section says
+otherwise, short SHAs in the historical sections identify the version being
+discussed at that time; the [commit map](#commit-map) covers the October
+restoration, and the table below pins the December normalization.
+
+## Authorship normalization — 17 December 2026
+
+All published branches and tags now record **Gabriel S.
+<121440470+gabriel-fin-arch@users.noreply.github.com>** as both author and
+committer. Every `Co-Authored-By` line and every attribution to Juan or Kimi was
+removed from reachable commit messages. Trees, author dates, committer dates,
+branch names and tag names were preserved. Annotated tags kept their tagger
+dates and messages, with Gabriel S. as tagger.
+
+| Historical object before 17 December | Normalized object |
+|---|---|
+| First commit `a4e10889178e57e7faae9d5b7e48ad31ad5fae1f` | `6916bb48dbe7273f0fa09b3cede48ae0e5f0daab` |
+| Date-restoration commit `2950da9e9378b04bedd77df7b8f63e9c3039ddd2` | `b6fa136317ec9ad11f71789e09ba5f2c4eeb6ee6` |
+| `main` tip `352268cd6f9f7673f6acae5f8649a0fa049cb078` | `d3b73b3f948b96bd0f5c5cac28ece9c131c5b3b9` |
+
+The normalization also covered the other published branches and tags. Commits
+that differed only by removed attribution trailers could become identical and
+share one normalized SHA; no tree or date was changed. The published commit
+counts checked below remained unchanged on `main`.
+
+`.github/provenance.toml` now pins the normalized first and restored commits.
+The check still rejects another rewrite, an additional root, backdated or future
+commits, mismatched published counts and a force-push that removes the previous
+branch tip. This update changes its recorded identifiers, not those controls.
+
+GitHub's internal pull-request refs, edit histories and objects addressed by an
+old SHA are outside the branch-and-tag rewrite and may remain available. The
+`archive/pre-remediation-*` tags were re-targeted to their normalized commits;
+their descriptions below record the pre-normalization identifiers.
 
 ## What happened
 
@@ -63,7 +93,7 @@ linked and reachable.
 | 2026-10-13 09:25 | `40a9498` → `48970a5` | Changed the author and committer email on every commit from a personal address to the GitHub noreply one. Dropped "docs: point the CI badge at this repo" (1 October 2026), which had re-pointed the badge at `Maxxym404/intercompany-close-agent`, an earlier username of mine. It was also the only commit in that history with a `Co-Authored-By` line (Claude Opus 5): the nine commits of 13 August had lost theirs before 1 October (see [Before 1 October](#before-1-october)). |
 | 2026-10-13 17:06 | `5215eda` → `fe83715` | Moved six commits from 4–5 August 2026 later by 9 to 21 hours, so that "pin starlette below 1.4, streamlit's gzip middleware breaks on it" (`e5d2937`) no longer predates starlette 1.4.0, published on 5 August 2026 at 09:36 UTC. It had been dated 4 August, 20:41 UTC. |
 | 2026-10-14 08:37 | `fe83715` → `ab7bf63` | Renamed four commits from August 2026 so they no longer say "CI": "add ruff, fix what it flagged, wire up CI" became "add ruff, fix what it flagged, and draft the checks workflow", "add CI badge" became "docs: add the checks badge", and two `ci:` prefixes became `build:`. No content change. |
-| 2026-10-15 | `6e9001c` → the current `main` | Restored the real dates: every commit of the version pushed on 1 October, and every one pushed since, rebuilt on its own tree with its own message and the time it was made as its author date; what each earlier force-push changed in the files recorded as a bridge commit; the `Co-Authored-By` line of the nine commits of 13 August put back. No file changed. See [Restoring the real dates](#restoring-the-real-dates). |
+| 2026-10-15 | `6e9001c` → the restored `main` | Restored the real dates: every commit of the version pushed on 1 October, and every one pushed since, rebuilt on its own tree with its own message and the time it was made as its author date; what each earlier force-push changed in the files recorded as a bridge commit; the `Co-Authored-By` line of the nine commits of 13 August put back. No file changed. See [Restoring the real dates](#restoring-the-real-dates). |
 
 The first four kept the invented dates. The ones of 13 October 17:06 and 14
 October are those I regret most: where a commit contradicted its date, I
@@ -113,16 +143,16 @@ My profile README made the same claims in `4593a4f`, `8e6ce4f`, `62e8d62` and
   measured on 26 October 2026 (GraphQL `contributionsCollection`), it shows no
   commits in 2025 and only the default-branch work in 2026. The orphaned
   commits were left in place, so the SHA links in this file still resolve.
-- **`Co-Authored-By`.** `57a5df7`, the first commit as recorded, was drafted by
-  the assistant and has no `Co-Authored-By` line. Every commit after it that the
-  assistant drafted has one. Before it, the nine commits of 13 August 2026 and
-  `752a74b` were made with one; the restored history has all ten.
+- **`Co-Authored-By` before 17 December 2026.** `57a5df7`, the first commit in
+  the October restored history, had no such line. Later AI-drafted commits did,
+  as did the nine commits of 13 August and `752a74b`. The December normalization
+  removed all those trailers; no published branch or tag now contains one.
 
 ## Restoring the real dates
 
 Until 15 October 2026 this file said the dates were invented, but the history
 still carried them, and so did my contribution graph. So I rewrote the default
-branch one last time, to make the history itself true rather than only the note
+branch to make the history itself true rather than only the note
 about it.
 
 **Where the times come from.** My Claude Code session logs record every
@@ -384,7 +414,9 @@ git log --reverse --format='%h %ad | %cd | %s' --date=iso main
 
 ## From here on
 
-No force-pushes, no deleted CI runs, no re-created tags. The restoration of 15
-October 2026 was the one exception, made only to put the real dates back, and
-there won't be another. New commits carry their real dates, and a
-`Co-Authored-By` line when the assistant wrote them.
+No undocumented force-pushes, deleted CI runs or re-created tags. The date
+restoration of 15 October and the authorship normalization of 17 December 2026
+are both documented above. New commits carry their real dates and Gabriel S. as
+sole author and committer, without `Co-Authored-By` trailers. Any future history
+rewrite must preserve the published dates, update the pinned identifiers and
+pass the same provenance controls.
