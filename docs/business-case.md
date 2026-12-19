@@ -2,7 +2,7 @@
 
 Author: Gabriel S.
 
-I run the consolidation of a group of about 50 legal entities. This page
+I run the consolidation of a group of 35 to 40 legal entities. This page
 says what the close looks like from my chair, what this project would
 change, what it would not, and what it would take to run it for real.
 Figures are mine, rounded, and deliberately anonymous.
@@ -25,7 +25,7 @@ close then spends days finding out that two entities recorded the same
 operation under different references, or that one side never booked
 the mirror leg. On the sample data in this repo the same story fits in
 seven entities and 53 legs: one entity does not tie out and the
-exception list has eighteen items. Scale that to fifty entities and
+exception list has eighteen items. Scale that to 35–40 entities and
 the list is the close.
 
 ## What the tool would change
@@ -37,7 +37,7 @@ hand while the calendar burns.
 
 The saving I can defend honestly is the calendar, not a spreadsheet of
 hours. If clearing the matching off the critical path moves the close
-even one working day earlier at ~50 entities, that is about two and a
+even one working day earlier at 35–40 entities, that is about two and a
 half working weeks a year on a monthly close — before counting the
 10–15 extra hours, the audit-firm hours, or the disputes that age a
 whole close because nobody chased them at WD+2.
